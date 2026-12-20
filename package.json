@@ -1,0 +1,99 @@
+{
+  "name": "aeo-inspector-redirects",
+  "displayName": "AEO Inspector – Redirect Map Checker",
+  "description": "Check a migration CSV for loops, chains, conflicting redirects and missing destinations. Offline checks with line-level fixes and an optional agent tool.",
+  "version": "1.0.0",
+  "publisher": "aeo-inspector",
+  "author": "Orion CMD LLC",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "SEO",
+    "redirects",
+    "migration",
+    "agency",
+    "CSV",
+    "AEO"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dario933/aeo-inspector-redirects.git"
+  },
+  "homepage": "https://github.com/dario933/aeo-inspector-redirects#readme",
+  "bugs": {
+    "url": "https://github.com/dario933/aeo-inspector-redirects/issues"
+  },
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onLanguageModelTool:aeo_inspector_check_redirects"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aeoInspector.check",
+        "title": "Check Redirect Map",
+        "category": "AEO Inspector"
+      },
+      {
+        "command": "aeoInspector.coverage",
+        "title": "Check Redirect Coverage Against Old URLs",
+        "category": "AEO Inspector"
+      },
+      {
+        "command": "aeoInspector.example",
+        "title": "Open Example Redirect Map",
+        "category": "AEO Inspector"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "aeoInspector.check",
+          "when": "resourceExtname == .csv",
+          "group": "navigation@98"
+        }
+      ]
+    },
+    "languageModelTools": [
+      {
+        "name": "aeo_inspector_check_redirects",
+        "toolReferenceName": "aeoRedirects",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Check a redirect map",
+        "userDescription": "Check an open workspace CSV for redirect issues. Returns counts, line numbers and repair guidance without URL text.",
+        "modelDescription": "Check a redirect map CSV only when the user specifies a file already open in the trusted local workspace. Pass its absolute path. Reports line references and suggested actions, not the contents. Does not visit pages, modify data, or infer redirect status codes.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "filePath": {
+              "type": "string",
+              "description": "Absolute path to the explicitly named, open workspace CSV."
+            }
+          },
+          "required": [
+            "filePath"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+source,destination
+/book-a-visit,/schedule
+/heating,/heating-repair
+/heating-repair,/services/heating
+/prices,/estimates
+/estimates,/prices
+/downtown,/
+/uptown,/
+/west,/
+/reviews,
+/installation,/start
+/installation,/install

@@ -1,0 +1,10 @@
+**/*
+!package.json
+!README.md
+!LICENSE
+!CHANGELOG.md
+!PRIVACY.md
+!src/*.js
+!assets/icon.png
+!examples/*.csv
+!examples/*.txt
