@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const manifest = require('../package.json');
 
-function fixture() {
+function fixture(configureHost = () => {}) {
   const actions = new Map(), problems = new Map(), tools = new Map(), state = {};
   const root = path.resolve('example-workspace');
   const uri = name => ({ scheme: 'file', path: name, toString: () => name });
@@ -44,6 +44,7 @@ function fixture() {
       showInformationMessage: value => { state.summary = value; }
     }
   };
+  configureHost(api);
   const context = { module: {}, Buffer,
     require: id => id === 'vscode' ? api : id === './audit' ? require('../src/audit') : require(id) };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', manifest.main), 'utf8'), context);
@@ -63,6 +64,22 @@ test('all declared commands work with the test host and clear stale diagnostics'
   await actions.get('aeoInspector.example')();
   await actions.get('aeoInspector.check')();
   assert.match(state.summary, /11 rows .*5 direct routes .*4 errors .*4 warnings/);
+});
+test('all editor commands still work without the optional agent API', async () => {
+  for (const configureHost of [
+    api => { delete api.lm; },
+    api => { delete api.lm.registerTool; },
+    api => { delete api.LanguageModelToolResult; },
+    api => { delete api.LanguageModelTextPart; }
+  ]) {
+    const { actions, tools, problems, old, state } = fixture(configureHost);
+    assert.equal(tools.size, 0);
+    await actions.get('aeoInspector.coverage')();
+    assert.equal(problems.get(old.uri).length, 2);
+    await actions.get('aeoInspector.example')();
+    await actions.get('aeoInspector.check')();
+    assert.match(state.summary, /11 rows .*5 direct routes .*4 errors .*4 warnings/);
+  }
 });
 test('coverage warns about broken map rows even when the old list is fully covered', async () => {
   const { actions, map, old, state } = fixture();

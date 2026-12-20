@@ -2,7 +2,7 @@
   "name": "aeo-inspector-redirects",
   "displayName": "AEO Inspector – Redirect Map Checker",
   "description": "Check a migration CSV for loops, chains, conflicting redirects and missing destinations. Offline checks with line-level fixes and an optional agent tool.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "aeo-inspector",
   "author": "Orion CMD LLC",
   "license": "MIT",

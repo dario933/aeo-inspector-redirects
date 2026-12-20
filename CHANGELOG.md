@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Keep all three local editor commands available in compatible desktop editors that lack the chat tool API.
+
 ## 1.0.0
 
 - Check redirect CSVs for loops, conflicting rules, chains, duplicates, homepage concentrations and malformed destinations.

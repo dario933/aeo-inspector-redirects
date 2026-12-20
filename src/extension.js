@@ -81,7 +81,14 @@ function activate(context) {
   }
   subscriptions.push(diagnostics, vscode.workspace.onDidChangeTextDocument(event => {
     if (event.contentChanges.length) invalidate(event.document);
-  }), vscode.workspace.onDidCloseTextDocument(invalidate), vscode.lm.registerTool(TOOL, agentTool()));
+  }), vscode.workspace.onDidCloseTextDocument(invalidate));
+
+  // Some compatible editors expose only part of the chat tool API.
+  if (typeof vscode.lm?.registerTool === 'function' &&
+      typeof vscode.LanguageModelToolResult === 'function' &&
+      typeof vscode.LanguageModelTextPart === 'function') {
+    subscriptions.push(vscode.lm.registerTool(TOOL, agentTool()));
+  }
 
   function publish(doc, result) {
     diagnostics.set(doc.uri, result.findings.map(({ line, kind, message, severity }) => {

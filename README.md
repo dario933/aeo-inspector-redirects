@@ -1,12 +1,12 @@
 # AEO Inspector – Redirect Map Checker
 
-Before a website relaunch, find where a visitor or crawler could end up on a loop, an unexpected homepage or a dead end in your redirect plan. Check a CSV in VS Code, fix the flagged lines, and compare the map with an old URL list.
+Before a website relaunch, find where a visitor or crawler could end up on a loop, an unexpected homepage or a dead end in your redirect plan. Check a CSV in VS Code or VSCodium, fix the flagged lines, and compare the map with an old URL list.
 
 **Runs locally.** No signup, API key, external requests, AI model or paid plan is required for the editor commands.
 
 ## Try a sample in one minute
 
-1. In a trusted local workspace in VS Code desktop 1.101 or newer, open the Command Palette with **Ctrl+Shift+P** or **Cmd+Shift+P**.
+1. Use a desktop editor supporting the VS Code 1.101 API or newer. In a trusted local workspace, open the Command Palette with **Ctrl+Shift+P** or **Cmd+Shift+P**.
 2. Choose **AEO Inspector: Open Example Redirect Map**. This opens a disposable, fictional copy.
 3. Run **AEO Inspector: Check Redirect Map**. Choose **View Problems** to jump to a flagged row, or open the Problems panel.
 4. Expect 11 rows, 5 direct routes, 4 errors and 4 warnings. Change the destination on line 3 to `/services/heating` and rerun. That removes a hop through line 4.
@@ -38,6 +38,8 @@ Right-click in the CSV editor and choose **AEO Inspector: Check Redirect Map**, 
 
 ## Optional agent tool
 
+Chat integration requires an editor with the VS Code language model tool API and a compatible chat provider. All three editor commands work without chat.
+
 Open the saved CSV in a trusted workspace. In VS Code chat with tools enabled, reference **#aeoRedirects** and name the open file. For example, “Use #aeoRedirects on the open migration.csv. Which lines lead into a loop?” The agent must pass the exact absolute path of an open workspace CSV. The tool requests confirmation, runs the check in memory and returns counts, line numbers and repair guidance. The result omits URL text. The chat provider can receive the file path and conversation context, and its normal plan or quota applies. For a local-only workflow, use the editor commands and keep client data out of chat.
 
 ## What the numbers mean
@@ -48,7 +50,7 @@ Open the saved CSV in a trusted workspace. In VS Code chat with tools enabled, r
 - Use literal URLs, one physical line per record, with standard comma separation and double quotes. No wildcard, regular expression, redirect status or server configuration evaluation. Up to 2 MiB, 20,000 rows and 64 columns per file. The editor shows up to 300 findings and chat shows up to 30, with full counts.
 - This checks a plan. Separately verify deployed responses, status codes, indexing and business intent before signing off a migration.
 
-For a separate, optional review of a public site, see the [AEO Inspector agency assessment](https://aeoinspector.com/for-agencies?utm_source=placement-1962).
+For a separate, optional review of a public site, see the [AEO Inspector agency assessment](https://aeoinspector.com/for-agencies?utm_source=placement-1972).
 
 ## Development and support
 
